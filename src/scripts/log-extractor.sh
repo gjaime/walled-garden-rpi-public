@@ -19,9 +19,9 @@ mkdir -p "$MOUNT_POINT"
 mount "$USB_DEV" "$MOUNT_POINT"
 
 if [ $? -eq 0 ]; then
-    mkdir -p "$MOUNT_POINT/rpi-logs/$BACKUP_NAME"
+    mkdir -p "$MOUNT_POINT/WalledGarden_Logs/$BACKUP_NAME"
     # Mover solo los historicos rotados por logrotate (con fecha en el nombre)
-    mv $LOG_DIR/*telemetry.json.log-[0-9]* "$MOUNT_POINT/rpi-logs/$BACKUP_NAME/" 2>> /var/log/usb_extractor.log
+    mv $LOG_DIR/*telemetry.json.log-[0-9]* "$MOUNT_POINT/WalledGarden_Logs/$BACKUP_NAME/" 2>> /var/log/usb_extractor.log
     sync
     umount "$MOUNT_POINT"
     echo "$(date): Extraccion exitosa. USB lista para retirar." >> /var/log/usb_extractor.log
