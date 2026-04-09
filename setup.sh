@@ -14,7 +14,7 @@ if ! nmcli device status | grep -q "eth0.*connected"; then
 fi
 
 # --- FASE A: RED ---
-echo "📡 Configurando Hotspot..."
+echo "📡 Configurando Hotspot con IP Estática Interna..."
 sudo raspi-config nonint do_wifi_country MX
 # Configurar NetworkManager para no usar su propio dnsmasq interno
 sudo tee /etc/NetworkManager/conf.d/dns.conf > /dev/null << 'EOF'
@@ -23,9 +23,16 @@ dns=none
 EOF
 sudo systemctl reload NetworkManager
 
-sudo nmcli device wifi hotspot ssid "🖨️ Wi-Fi - Solo Impresiones" ifname wlan0 || true
-sudo nmcli connection modify Hotspot ipv4.method shared
-sudo nmcli connection modify Hotspot connection.autoconnect yes
+# Eliminar conexion previa si existe para evitar conflictos de configuracion de seguridad
+sudo nmcli connection delete Hotspot || true
+
+# Crear Hotspot con IP estatica fija para garantizar independencia de la WAN
+sudo nmcli device wifi hotspot ssid "🖨️ Wi-Fi - Solo Impresiones" ifname wlan0
+sudo nmcli connection modify Hotspot \
+    ipv4.method shared \
+    ipv4.addresses 10.42.0.1/24 \
+    connection.autoconnect yes
+sudo nmcli connection modify Hotspot remove 802-11-wireless-security
 sudo nmcli connection up Hotspot
 
 # --- FASE B: DNS ---
