@@ -1,0 +1,21 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+src/web/telemetry.json.log
+firewall_drops.txt
+dns_queries.log
+
+# System
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Local dev
+.env
+.vscode/
+.idea/
+.claude/

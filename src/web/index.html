@@ -5,39 +5,110 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tu Negocio Aquí — Wi-Fi Impresiones</title>
   <style>
-    body { font-family: sans-serif; text-align: center; padding: 40px 20px; background: #f0f4f8; color: #1a1a2e; }
-    .card { background: white; border-radius: 16px; padding: 32px; max-width: 380px; margin: 0 auto; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+    body { font-family: sans-serif; text-align: center; padding: 40px 20px; background: #f0f4f8; color: #1a1a2e; transition: background 0.3s; }
+    .card { background: white; border-radius: 16px; padding: 32px; max-width: 380px; margin: 0 auto; box-shadow: 0 4px 20px rgba(0,0,0,0.1); position: relative; }
     h1 { color: #25D366; font-size: 1.8em; margin-bottom: 8px; }
     .logo { width: 120px; height: 120px; border-radius: 50%; margin-bottom: 20px; object-fit: cover; border: 4px solid #25D366; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
-    p { color: #555; line-height: 1.6; }
+    p { color: #555; line-height: 1.6; margin: 10px 0; }
     .numero { font-size: 1.4em; font-weight: bold; color: white; background: #25D366; padding: 12px; border-radius: 8px; margin: 20px 0; letter-spacing: 1px; display: block; text-decoration: none; box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3); transition: background 0.3s; }
     .numero:hover { background: #128C7E; }
     .nota { font-size: 0.85em; color: #888; margin-top: 20px; }
+    
+    .lang-toggle { position: absolute; top: 10px; right: 10px; background: #eee; border: none; border-radius: 4px; padding: 5px 10px; cursor: pointer; font-size: 0.8em; color: #666; }
+    
+    [data-lang] { display: none; }
+    body.lang-es [data-lang="es"] { display: block; }
+    body.lang-en [data-lang="en"] { display: block; }
+    
+    /* Inline specific display for bold/br */
+    body.lang-es span[data-lang="es"], body.lang-es strong[data-lang="es"] { display: inline; }
+    body.lang-en span[data-lang="en"], body.lang-en strong[data-lang="en"] { display: inline; }
   </style>
 </head>
-<body>
+<body class="lang-es">
   <div class="card">
-    <img src="assets/logo.png" alt="Tu Negocio Aquí" class="logo">
-    <h1>Tu Negocio Aquí</h1>
-    <p>Estás conectado. El acceso a Internet está limitado <strong>exclusivamente para WhatsApp</strong>.</p>
-    <p>Toca el botón para enviarnos tu archivo directamente:</p>
-    <a href="#" id="btn-whatsapp" class="numero">📱 Abrir WhatsApp</a>
-    <div style="font-size: 0.85em; color: #666; margin-top: 8px; margin-bottom: 24px;"><em>Si tu teléfono pregunta, selecciona <strong>Permitir</strong> para abrir la app.</em></div>
-    <p>Indícanos:</p>
-    <p>📱 Los últimos 4 dígitos de tu celular<br>📄 Cuántas copias<br>🎨 Color o blanco y negro<br>📐 Tamaño (carta, oficio)</p>
-    <div class="nota">Sesión activa por 30 minutos</div>
+    <button class="lang-toggle" id="lang-toggle">English</button>
+    <img src="assets/logo.png" alt="Logo" class="logo">
+    
+    <h1 data-lang="es">Tu Negocio Aquí</h1>
+    <h1 data-lang="en">Your Business Here</h1>
+
+    <p data-lang="es">Estás conectado. El acceso a Internet está limitado <strong data-lang="es">exclusivamente para WhatsApp</strong>.</p>
+    <p data-lang="en">You are connected. Internet access is limited <strong data-lang="en">exclusively for WhatsApp</strong>.</p>
+
+    <p data-lang="es">Toca el botón para enviarnos tu archivo directamente:</p>
+    <p data-lang="en">Tap the button to send us your file directly:</p>
+
+    <a href="#" id="btn-whatsapp" class="numero">
+      <span data-lang="es">📱 Abrir WhatsApp</span>
+      <span data-lang="en">📱 Open WhatsApp</span>
+    </a>
+
+    <div style="font-size: 0.85em; color: #666; margin-top: 8px; margin-bottom: 24px;">
+      <em data-lang="es">Si tu teléfono pregunta, selecciona <strong>Permitir</strong> para abrir la app.</em>
+      <em data-lang="en">If your phone asks, select <strong>Allow</strong> to open the app.</em>
+    </div>
+
+    <p><strong data-lang="es">Indícanos:</strong><strong data-lang="en">Let us know:</strong></p>
+    <p data-lang="es">
+      📱 Los últimos 4 dígitos de tu celular<br>
+      📄 Cuántas copias<br>
+      🎨 Color o blanco y negro<br>
+      📐 Tamaño (carta, oficio)
+    </p>
+    <p data-lang="en">
+      📱 Last 4 digits of your phone number<br>
+      📄 Number of copies<br>
+      🎨 Color or black and white<br>
+      📐 Size (letter, legal)
+    </p>
+
+    <div class="nota">
+      <span data-lang="es">Sesión activa por 30 minutos</span>
+      <span data-lang="en">Active session for 30 minutes</span>
+    </div>
   </div>
+
   <script>
+    const body = document.body;
+    const langToggle = document.getElementById("lang-toggle");
+    
+    function setLang(lang) {
+        if (lang === 'en') {
+            body.classList.remove('lang-es');
+            body.classList.add('lang-en');
+            langToggle.textContent = 'Español';
+        } else {
+            body.classList.remove('lang-en');
+            body.classList.add('lang-es');
+            langToggle.textContent = 'English';
+        }
+        localStorage.setItem('preferred-lang', lang);
+    }
+
+    langToggle.addEventListener("click", () => {
+        const currentLang = body.classList.contains('lang-es') ? 'en' : 'es';
+        setLang(currentLang);
+    });
+
+    // Auto-detect language
+    const savedLang = localStorage.getItem('preferred-lang');
+    const browserLang = navigator.language.startsWith('es') ? 'es' : 'en';
+    setLang(savedLang || browserLang);
+
     function getDeviceData() {
         return "w=" + window.screen.width + "&h=" + window.screen.height + "&lang=" + navigator.language + "&plat=" + navigator.platform;
     }
+
     window.addEventListener('load', function() {
         navigator.sendBeacon("/telemetry/page_load?" + getDeviceData());
     });
+
     document.getElementById("btn-whatsapp").addEventListener("click", function(e) {
       e.preventDefault();
       navigator.sendBeacon("/telemetry/click_whatsapp?" + getDeviceData());
       setTimeout(function() {
+        // Replace with your actual number and message
         window.location.href = "https://wa.me/1234567890?text=Hola,%20me%20gustar%C3%ADa%20imprimir%20un%20archivo";
       }, 150);
     });
