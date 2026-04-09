@@ -18,7 +18,7 @@ Sistema de acceso a internet restringido (Captive Portal) optimizado para Raspbe
   │  ⚙️ Hardening (No Swap, tmpfs en RAM)        │
   │  📊 Telemetría (Conexiones, Clics, Dropped)  │
   └──────┬───────────────────────────────────────┘
-         │ (wlan0: 🖨️ Wi-Fi - Solo Impresiones)
+         │ (wlan0:  Wi-Fi - Solo Impresiones)
      [Clientes]
 ```
 

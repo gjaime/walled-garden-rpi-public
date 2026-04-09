@@ -27,7 +27,7 @@ sudo systemctl reload NetworkManager
 sudo nmcli connection delete Hotspot || true
 
 # Crear Hotspot con IP estatica fija para garantizar independencia de la WAN
-sudo nmcli device wifi hotspot ssid "🖨️ Wi-Fi - Solo Impresiones" ifname wlan0
+sudo nmcli device wifi hotspot ssid " Wi-Fi - Solo Impresiones" ifname wlan0
 sudo nmcli connection modify Hotspot \
     ipv4.method shared \
     ipv4.addresses 10.42.0.1/24 \
