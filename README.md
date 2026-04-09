@@ -18,7 +18,7 @@ Sistema de acceso a internet restringido (Captive Portal) optimizado para Raspbe
   │  ⚙️ Hardening (No Swap, tmpfs en RAM)        │
   │  📊 Telemetría (Conexiones, Clics, Dropped)  │
   └──────┬───────────────────────────────────────┘
-         │ (wlan0:  Wi-Fi - Solo Impresiones)
+         │ (wlan0:  🖨️ Wi-Fi - Solo Impresiones)
      [Clientes]
 ```
 
@@ -49,6 +49,10 @@ Esquema JSON guardado diariamente:
   "mac_address": "xx:xx:xx:xx:xx:xx", // (Solo en evento network_connect)
   "action": "network_connect | system_boot | /telemetry/page_load | /telemetry/click_whatsapp",
   "device_details": "w=X&h=Y&lang=Z&plat=P", // (Resolución, idioma, SO)
+  "status": "online | offline", // (Solo en evento network_health)
+  "packet_loss_percent": 0,
+  "latency_ms": 25.4,
+  "download_speed_mbps": 45.2
   "user_agent": "Mozilla/5.0..."
 }
 ```

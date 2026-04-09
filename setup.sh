@@ -27,7 +27,7 @@ sudo systemctl reload NetworkManager
 sudo nmcli connection delete Hotspot || true
 
 # Crear Hotspot con IP estatica fija para garantizar independencia de la WAN
-sudo nmcli device wifi hotspot ssid " Wi-Fi - Solo Impresiones" ifname wlan0
+sudo nmcli device wifi hotspot ssid " 🖨️ Wi-Fi - Solo Impresiones" ifname wlan0
 sudo nmcli connection modify Hotspot \
     ipv4.method shared \
     ipv4.addresses 10.42.0.1/24 \
@@ -67,7 +67,7 @@ sudo systemctl start nftables
 
 # --- FASE D: AUTOMATIZACIÓN & TELEMETRÍA DE RED ---
 echo "🤖 Configurando actualización de IPs y Telemetría..."
-sudo apt install -y whois python3-pip
+sudo apt install -y whois python3-pip bc
 pip3 install requests --break-system-packages || pip3 install requests
 sudo cp src/scripts/actualizar-ips-meta.sh /usr/local/bin/
 sudo chmod +x /usr/local/bin/actualizar-ips-meta.sh
@@ -88,6 +88,13 @@ EOF
 sudo systemctl daemon-reload
 sudo systemctl enable mac-telemetry.service
 sudo systemctl start mac-telemetry.service
+
+# --- FASE H: MONITOR DE SALUD DE RED ---
+echo "🩺 Configurando Monitor de Red (Ping & Speedtest ligher)..."
+sudo cp src/scripts/network-health.sh /usr/local/bin/
+sudo chmod +x /usr/local/bin/network-health.sh
+(crontab -l 2>/dev/null; echo "0,30 * * * * /usr/local/bin/network-health.sh") | crontab -
+
 
 echo "💾 Configurando extracción Zero-Touch a USB y Logrotate..."
 sudo cp src/scripts/log-extractor.sh /usr/local/bin/
