@@ -6,6 +6,13 @@
 
 This project turns a **Raspberry Pi 3B+** into a restrictive Access Point (Captive Portal) designed for print shops or small businesses. Clients get free Wi-Fi, but internet access is strictly limited to **WhatsApp and Messenger** (Meta infrastructure).
 
+### ⚠️ Legal and Ethical Use Disclaimer
+
+This project is a network infrastructure solution designed **exclusively for legitimate commercial purposes** (e.g., providing controlled guest Wi-Fi services in local shops, print stores, or cafes). **It is NOT a security auditing tool, ethical hacking framework, nor is it designed for traffic interception or Rogue Access Point deployments.**
+
+All routing and telemetry features are built to operate on networks owned by the administrator, providing a transparent service with local, anonymized data processing.
+
+
 ### 🚀 Key Features
 *   **Automatic Captive Portal**: Redirects clients to a welcome page with a 1-click WhatsApp button.
 *   **Dynamic BGP Updates**: A weekly cronjob updates Meta's ASN (AS32934) IP ranges in the firewall.
@@ -21,6 +28,13 @@ This open-source version focuses **strictly on anonymized usage statistics** (co
 # 🇪🇸 Documentación en Español
 
 Este proyecto convierte una **Raspberry Pi 3B+** en un punto de acceso restrictivo diseñado para papelerías. Los clientes se conectan a un Wi-Fi abierto, pero el acceso a internet está limitado **exclusivamente a WhatsApp**.
+
+### ⚠️ Disclaimer Legal y de Uso Ético
+
+Este proyecto es una solución de infraestructura de red diseñada **exclusivamente con fines comerciales legítimos** (proveer servicios controlados en comercios locales, como papelerías o cafeterías). **No es una herramienta de auditoría de seguridad, ni de hackeo ético, ni está diseñada para interceptación de tráfico o despliegue de Rogue Access Points.**
+
+Todas las funciones de enrutamiento y telemetría están diseñadas para operar en redes de propiedad del administrador, proporcionando un servicio transparente con procesamiento de datos anónimo y local.
+
 
 ### 🏗️ Arquitectura del Sistema
 
