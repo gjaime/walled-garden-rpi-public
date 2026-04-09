@@ -1,38 +1,55 @@
-# 🧱 Walled Garden RPi (WhatsApp Only)
+# 🧱 Walled Garden RPi (Captive Portal for Small Business)
+[![Open Source](https://badges.frapsoft.com/os/v1/open-source.svg?v=103)](https://opensource.org/)
+[![Raspberry Pi](https://img.shields.io/badge/Raspberry%20Pi-OS%20Bookworm-c51a4a?logo=Raspberry%20Pi)](#)
 
-Este proyecto convierte una **Raspberry Pi 3B+** en un punto de acceso (Access Point) restrictivo diseñado para papelerías. Los clientes pueden conectarse al Wi-Fi de forma gratuita, pero el acceso a Internet está limitado exclusivamente a **WhatsApp** y **Facebook Messenger**.
+*For Spanish documentation, scroll down.* ⬇️
 
-## 🚀 Características
+This project turns a **Raspberry Pi 3B+** into a restrictive Access Point (Captive Portal) designed for print shops or small businesses. Clients get free Wi-Fi, but internet access is strictly limited to **WhatsApp and Messenger** (Meta infrastructure).
 
-- **Hotspot Abierto**: SSID "🖨️ Wi-Fi - Solo Impresiones".
-- **Filtrado DNS**: Bloqueo total mediante `dnsmasq` excepto para dominios de Meta.
-- **Firewall Estricto**: Reglas de `nftables` basadas en el ASN de Meta (AS32934).
-- **Actualización Dinámica**: Script semanal para actualizar rangos de IP de Meta.
-- **Portal Cautivo**: Página local de bienvenida con información de contacto.
+### 🚀 Key Features
+*   **Automatic Captive Portal**: Redirects clients to a welcome page with a 1-click WhatsApp button.
+*   **Dynamic BGP Updates**: A weekly cronjob updates Meta's ASN (AS32934) IP ranges in the firewall.
+*   **Zero-Touch Maintenance**: Insert a USB drive, and an automated `udev` daemon will export all rotated historical logs and safely unmount it.
+*   **Power-Cut Hardening**: Swap is disabled, tmpfs is used, and telemetry is hard-synced to disk to survive daily sudden power losses without SD corruption.
+*   **Usage Telemetry**: Tracks unique MAC connections, page loads, and button conversions to measure business impact.
 
-## 📂 Estructura del Proyecto
+### 🛡️ Data & Privacy Policy
+This open-source version focuses **strictly on anonymized usage statistics** (connections, device OS, and button clicks). **No invasive packet inspection** or DNS sniffing is performed. Data is stored 100% locally on the device with a strict 365-day retention policy (`logrotate`). It complies with general privacy standards by not transmitting PII externally.
 
-- `setup.sh`: Script maestro de instalación.
-- `HANDOFF.md`: Documentación técnica detallada.
-- `src/`:
-  - `dnsmasq/`: Configuración de lista blanca de dominios.
-  - `nftables/`: Reglas de firewall y NAT.
-  - `scripts/`: Automatización (actualización de IPs).
-  - `web/`: Archivos para el portal cautivo (Nginx).
+---
+
+# 🇪🇸 Documentación en Español
+
+Este proyecto convierte una **Raspberry Pi 3B+** en un punto de acceso restrictivo diseñado para papelerías. Los clientes se conectan a un Wi-Fi abierto, pero el acceso a internet está limitado **exclusivamente a WhatsApp**.
+
+### 🏗️ Arquitectura del Sistema
+
+```text
+  [Internet (ISP)]
+         │ (eth0)
+  ┌──────┴───────────────────────────────────────┐
+  │ 🍓 Raspberry Pi 3B+ (Bookworm Lite 64-bit)   │
+  │                                              │
+  │  1. NetworkManager (Hotspot & DNS)           │
+  │  2. dnsmasq (Whitelist de dominios Meta)     │
+  │  3. nftables (Firewall estricto / NAT)       │
+  │  4. Nginx (Portal Cautivo HTTP 302)          │
+  │                                              │
+  │  ⚙️ Hardening (No Swap, tmpfs en RAM)        │
+  │  📊 Telemetría de Uso y Extractor USB        │
+  └──────┬───────────────────────────────────────┘
+         │ (wlan0: 🖨️ Wi-Fi - Solo Impresiones)
+     [Clientes]
+```
+
+### 🛡️ Política de Datos y Privacidad
+Esta versión de código abierto captura **estrictamente métricas de uso del servicio** para medir conversiones del negocio (conexiones únicas vía MAC, visitas al portal y clics en el botón de WhatsApp). **No se realiza inspección de paquetes invasiva** (sniffing) ni se registra a dónde intentan navegar los usuarios. Los datos se mantienen de manera 100% local bajo una política de retención de 365 días mediante `logrotate`, respetando la privacidad del usuario.
 
 ## 🛠️ Instalación Rápida
-
-1. Flashea Raspberry Pi OS Lite (64-bit) en una SD.
-   - Configura Usuario: `pi`
-   - Configura Contraseña: (la que elegiste)
-   - Activa SSH.
-2. Clona este repositorio en la RPi.
-3. Ejecuta el instalador:
-   ```bash
-   chmod +x setup.sh
-   sudo ./setup.sh
-   ```
-
-## 📝 Notas
-Este proyecto está optimizado para Raspberry Pi OS (Bookworm). Asegúrate de que la interfaz `eth0` tenga acceso a Internet antes de iniciar la configuración.
-La validación inicial del script verificará que `eth0` esté conectado.
+Asegúrate de que la interfaz `eth0` de la Raspberry Pi tenga internet por cable.
+```bash
+git clone https://github.com/YOUR_USERNAME/walled-garden-rpi-public.git
+cd walled-garden-rpi-public
+chmod +x setup.sh
+sudo ./setup.sh
+```
